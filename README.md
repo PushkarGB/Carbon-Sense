@@ -4,11 +4,11 @@
 
 ## 🌱 Project Overview
 
-Carbon-Sense is a comprehensive environmental impact tracking system that combines **gamification**, **machine learning**, and **community dynamics** to help users understand and reduce their carbon footprint. The platform provides personalized daily tasks, badges for achievements, streaks for consistency, and leaderboards for social engagement.
+Carbon-Sense is a comprehensive environmental impact tracking system that combines **gamification**, **rule-based personalization**, and **community dynamics** to help users understand and reduce their carbon footprint. The platform provides personalized daily tasks, badges for achievements, streaks for consistency, and leaderboards for social engagement.
 
 ### Core Features
 - 📊 **Daily Carbon Tracking** - Real-time emission monitoring across transport, food, electricity, and eco-actions
-- 🎯 **Personalized Tasks** - ML-driven daily tasks adapted to user behavior and emission patterns
+- 🎯 **Personalized Tasks** - Rule-based daily tasks adapted to user behavior and emission patterns
 - 🏆 **Badge System** - Unlock achievements across multiple categories (eco-action, emissions reduction, awareness, performance, streaks)
 - 🔥 **Streak System** - Maintain consecutive app open streaks with milestone rewards
 - 🥇 **Leaderboard** - Compete globally and locally on emissions reduction percentage
@@ -28,7 +28,7 @@ graph TD
     Redis["⚡ Redis<br/>Job Queue Broker"]
     BullMQ["📦 BullMQ<br/>Job Queue Manager"]
     CronJobs["⏰ Cron Jobs<br/>Scheduled Tasks"]
-    MLEngine["🤖 ML Engine<br/>Task Generation"]
+    MLEngine["Task Personalization Engine<br/>Task Generation"]
     EventBus["📢 Event Bus<br/>In-Memory Events"]
     
     User -->|API Calls| API
@@ -579,9 +579,9 @@ graph TD
 
 ---  
 
-## 🤖 ML Service & Task Generation Engine
+## Task Personalization & Generation Engine
 
-### ML-Driven Task Personalization
+### Rule-Based Task Personalization
 
 ```mermaid
 graph TD
@@ -596,7 +596,7 @@ graph TD
     
     GetSignals -->|Current state| Profile["👤 User Profile<br/>streak_days<br/>user_age<br/>task_stats<br/>engagement_metrics"]
     
-    Behavior -->|Input| MLEngine["🤖 ML Task Generation<br/>Engine"]
+    Behavior -->|Input| MLEngine["Task Generation<br/>Engine"]
     Emissions -->|Input| MLEngine
     History -->|Input| MLEngine
     Profile -->|Input| MLEngine
@@ -834,7 +834,7 @@ graph TD
     
     ErrorType -->|CRITICAL| CritLog["🔴 Critical Log"]
     CritLog -->|Log to DB| ErrDB["error_logs<br/>Collection"]
-    ErrDB -->|Alert| Admin["📧 Admin Alert"]
+    ErrDB -->|Inspect| Admin["Review logged failures"]
     
     ErrorType -->|NON_CRITICAL| NonCritLog["🟡 Non-Critical Log"]
     NonCritLog -->|Log to DB| ErrDB2["error_logs<br/>Collection"]
@@ -843,11 +843,11 @@ graph TD
     RetryDecision -->|Yes| Enqueue["📦 Enqueue<br/>Retry Job"]
     RetryDecision -->|No| Silent["Silent Fail<br/>w/ Logging"]
     
-    Enqueue -->|Configure| RetryPolicy["Retry Policy:<br/>exponential backoff<br/>max 3 retries<br/>1min, 5min, 15min"]
+    Enqueue -->|Configure| RetryPolicy["Retry Policy:<br/>exponential backoff<br/>bounded attempts<br/>configured in queue constants"]
     
     RetryPolicy -->|Retry| Attempt["🔄 Attempt Again"]
     Attempt -->|Success| Resolved["✅ Resolved"]
-    Attempt -->|Fail Max| FinalFail["❌ Final Failure<br/>Log & Alert"]
+    Attempt -->|Fail Max| FinalFail["❌ Final Failure<br/>Log final failure"]
     
     style Error fill:#ffcccc
     style ErrorType fill:#ffb3ba
@@ -902,7 +902,7 @@ graph TD
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js >= 18
+- Node.js 22 LTS recommended
 - MongoDB >= 5.0
 - Redis >= 6.0
 
@@ -913,9 +913,10 @@ graph TD
 cd backend
 
 # Install dependencies
-npm install
+npm ci
 
-# Seed database (optional)
+# Configure .env as described below and start MongoDB and Redis first.
+# Seed a disposable development database only (optional)
 npm run seed
 
 # Development
@@ -940,7 +941,7 @@ DISABLE_BULLMQ=false
 
 ---  
 
-## 📈 Key Metrics & KPIs
+## Product Metrics (definitions, not measured outcomes)
 
 - **Task Completion Rate** - % of assigned tasks completed
 - **Streak Consistency** - Average user streak days
@@ -951,7 +952,7 @@ DISABLE_BULLMQ=false
 
 ---  
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - [ ] AI-powered task difficulty auto-adjustment
 - [ ] Social features (friend challenges, team competitions)
@@ -973,15 +974,15 @@ DISABLE_BULLMQ=false
 
 ---  
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License - see LICENSE file for details.
+No repository-wide license file is currently included; the backend package declares UNLICENSED.
 
 ---  
 
 ## 👨‍💻 Author
 
-**Pushkar GB** - [@PushkarGB](https://github.com/PushkarGB)
+**Pushkar Bharuka** - [@PushkarGB](https://github.com/PushkarGB)
 
 ---  
 
